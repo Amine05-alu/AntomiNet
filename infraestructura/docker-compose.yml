@@ -1,0 +1,42 @@
+##############################
+#  RED DOCKER ANTOMINET
+##############################
+networks:
+  antominet_net:
+    external: true
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.20.0.0/16
+          gateway: 172.20.0.1
+
+##############################
+#  SERVICIOS INFRAESTRUCTURA
+##############################
+services:
+
+  # ==========================
+  #   OPENLDAP
+  # ==========================
+  ldap:
+    image: osixia/openldap:1.5.0
+    container_name: ldap
+    networks:
+      antominet_net:
+        ipv4_address: 172.20.0.2
+
+  # Aquí irán más servicios (Samba, DNS, Mail, CUPS, Prometheus, Grafana)
+  # Ejemplo:
+  #
+  # samba:
+  #   ...
+  # dns:
+  #   ...
+  # mail:
+  #   ...
+  # cups:
+  #   ...
+  # prometheus:
+  #   ...
+  # grafana:
+  #   ...
