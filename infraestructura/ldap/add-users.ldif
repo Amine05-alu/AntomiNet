@@ -1,0 +1,19 @@
+dn: ou=users,dc=antominet,dc=lab
+objectClass: organizationalUnit
+ou: users
+
+dn: uid=juan,ou=users,dc=antominet,dc=lab
+objectClass: inetOrgPerson
+objectClass: posixAccount
+objectClass: sambaSamAccount
+cn: Juan
+sn: Pérez
+uid: juan
+uidNumber: 1000
+gidNumber: 1000
+homeDirectory: /home/juan
+loginShell: /bin/bash
+sambaSID: S-1-5-21-4136743383-3329412137-1196965917-1000
+sambaNTPassword: 0123456789ABCDEF0123456789ABCDEF
+sambaLMPassword: 0123456789ABCDEF0123456789ABCDEF
+sambaAcctFlags: [U]

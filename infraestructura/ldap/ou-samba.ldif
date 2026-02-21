@@ -1,0 +1,12 @@
+dn: ou=samba,dc=antominet,dc=lab
+objectClass: organizationalUnit
+ou: samba
+
+dn: ou=users,dc=antominet,dc=lab
+objectClass: organizationalUnit
+ou: users
+
+dn: ou=groups,dc=antominet,dc=lab
+objectClass: organizationalUnit
+ou: groups
+

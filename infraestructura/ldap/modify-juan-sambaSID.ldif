@@ -1,0 +1,4 @@
+dn: uid=juan,ou=users,dc=antominet,dc=lab
+changetype: modify
+replace: sambaSID
+sambaSID: S-1-5-21-4136743383-3329412137-1196965917-1000

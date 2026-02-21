@@ -1,0 +1,8 @@
+dn: ou=People,dc=antominet,dc=lab
+objectClass: organizationalUnit
+ou: People
+
+dn: ou=Groups,dc=antominet,dc=lab
+objectClass: organizationalUnit
+ou: Groups
+

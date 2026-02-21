@@ -1,0 +1,3 @@
+dn: ou=computers,dc=antominet,dc=lab
+objectClass: organizationalUnit
+ou: computers

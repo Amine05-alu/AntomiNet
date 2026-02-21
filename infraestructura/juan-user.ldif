@@ -1,0 +1,12 @@
+dn: uid=juan,ou=users,dc=antominet,dc=lab
+objectClass: inetOrgPerson
+objectClass: posixAccount
+objectClass: shadowAccount
+cn: Juan
+sn: Perez
+uid: juan
+uidNumber: 10000
+gidNumber: 10000
+homeDirectory: /home/juan
+loginShell: /bin/bash
+userPassword: juan

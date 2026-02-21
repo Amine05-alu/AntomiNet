@@ -1,0 +1,5 @@
+dn: cn=usuarios,ou=groups,dc=antominet,dc=lab
+objectClass: posixGroup
+cn: usuarios
+gidNumber: 10000
+memberUid: juan

@@ -1,0 +1,7 @@
+dn: cn=sambaUnixIdPool,cn=schema,cn=config
+objectClass: olcSchemaConfig
+cn: sambaUnixIdPool
+olcAttributeTypes: ( 1.3.6.1.4.1.7165.2.1.2 NAME 'nextuid' DESC 'next available uidNumber' EQUALITY integerMatch SYNTAX 1.3.6.1.4.1.1466.115.121.1.27 SINGLE-VALUE )
+olcAttributeTypes: ( 1.3.6.1.4.1.7165.2.1.3 NAME 'nextgid' DESC 'next available gidNumber' EQUALITY integerMatch SYNTAX 1.3.6.1.4.1.1466.115.121.1.27 SINGLE-VALUE )
+olcObjectClasses: ( 1.3.6.1.4.1.7165.2.2.1 NAME 'sambaUnixIdPool' SUP top AUXILIARY MUST ( nextuid $ nextgid ) )
+

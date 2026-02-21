@@ -1,0 +1,8 @@
+# dns/dnsmasq.hosts
+172.20.0.2 ldap.antominet.lab ldap
+172.20.0.3 samba.antominet.lab samba
+172.20.0.4 ns.antominet.lab ns
+172.20.0.5 mail.antominet.lab mail
+172.20.0.6 cups.antominet.lab cups
+172.20.0.10 prometheus.antominet.lab prometheus
+172.20.0.11 grafana.antominet.lab grafana

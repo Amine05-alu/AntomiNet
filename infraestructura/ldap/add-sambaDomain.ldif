@@ -1,0 +1,9 @@
+dn: ou=samba,dc=antominet,dc=lab
+objectClass: organizationalUnit
+ou: samba
+
+dn: sambaDomainName=SAMBA,ou=samba,dc=antominet,dc=lab
+objectClass: sambaDomain
+sambaSID: S-1-5-21-1000000000-1000000000-1000000000
+sambaAlgorithmicRid: 1000
+sambaDomainName: SAMBA

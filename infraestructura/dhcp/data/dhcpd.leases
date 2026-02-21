@@ -1,0 +1,32 @@
+# The format of this file is documented in the dhcpd.leases(5) manual page.
+# This lease file was written by isc-dhcp-4.4.1
+
+# authoring-byte-order entry is generated, DO NOT DELETE
+authoring-byte-order little-endian;
+
+lease 172.20.0.100 {
+  starts 2 2026/02/17 18:06:49;
+  ends 2 2026/02/17 18:16:49;
+  tstp 2 2026/02/17 18:16:49;
+  cltt 2 2026/02/17 18:06:49;
+  binding state free;
+  hardware ethernet 72:5a:44:d4:86:09;
+}
+lease 172.20.0.101 {
+  starts 6 2026/02/21 10:52:26;
+  ends 6 2026/02/21 11:02:26;
+  tstp 6 2026/02/21 11:02:26;
+  cltt 6 2026/02/21 10:52:26;
+  binding state free;
+  hardware ethernet ce:90:75:4b:bc:18;
+}
+lease 172.20.0.102 {
+  starts 6 2026/02/21 10:59:00;
+  ends 6 2026/02/21 11:09:00;
+  tstp 6 2026/02/21 11:09:00;
+  cltt 6 2026/02/21 10:59:00;
+  binding state free;
+  hardware ethernet a2:2d:64:4f:65:c9;
+}
+server-duid "\000\001\000\0011'c#\30052\241\243-";
+

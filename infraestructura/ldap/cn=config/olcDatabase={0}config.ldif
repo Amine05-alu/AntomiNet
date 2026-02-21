@@ -1,0 +1,16 @@
+# AUTO-GENERATED FILE - DO NOT EDIT!! Use ldapmodify.
+# CRC32 5058cd66
+dn: olcDatabase={0}config
+objectClass: olcDatabaseConfig
+olcDatabase: {0}config
+olcAccess: {0}to * by dn.exact=gidNumber=0+uidNumber=0,cn=peercred,cn=extern
+ al,cn=auth manage by * break
+olcRootDN: cn=admin,cn=config
+structuralObjectClass: olcDatabaseConfig
+entryUUID: 7e04bf00-8a70-1040-9552-e782e76edfe3
+creatorsName: cn=config
+createTimestamp: 20260120172333Z
+olcRootPW:: e1NTSEF9c3lQdnlvcmtnY0VGRnJ3YWl2R2lISFNyYStvRW5qSnA=
+entryCSN: 20260120172334.413911Z#000000#000#000000
+modifiersName: gidNumber=0+uidNumber=0,cn=peercred,cn=external,cn=auth
+modifyTimestamp: 20260120172334Z

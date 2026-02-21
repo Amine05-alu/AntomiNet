@@ -1,0 +1,3 @@
+dn: ou=users,dc=antominet,dc=lab
+objectClass: organizationalUnit
+ou: users

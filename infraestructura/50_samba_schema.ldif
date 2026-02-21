@@ -1,0 +1,9 @@
+dn: cn=samba,cn=schema,cn=config
+objectClass: olcSchemaConfig
+cn: samba
+olcAttributeTypes: ( 1.3.6.1.4.1.7165.2.1 NAME 'sambaSID' DESC 'Samba/security identifier' EQUALITY caseIgnoreMatch SYNTAX 1.3.6.1.4.1.1466.115.121.1.15 SINGLE-VALUE )
+olcAttributeTypes: ( 1.3.6.1.4.1.7165.2.2 NAME 'sambaNTPassword' DESC 'Samba NT password hash' EQUALITY octetStringMatch SYNTAX 1.3.6.1.4.1.1466.115.121.1.40 SINGLE-VALUE )
+olcAttributeTypes: ( 1.3.6.1.4.1.7165.2.3 NAME 'sambaPwdLastSet' DESC 'Samba pwd last set timestamp' EQUALITY integerMatch ORDERING integerOrderingMatch SYNTAX 1.3.6.1.4.1.1466.115.121.1.27 SINGLE-VALUE )
+olcAttributeTypes: ( 1.3.6.1.4.1.7165.2.4 NAME 'sambaAcctFlags' DESC 'Samba account flags' EQUALITY caseIgnoreMatch SYNTAX 1.3.6.1.4.1.1466.115.121.1.15 SINGLE-VALUE )
+olcAttributeTypes: ( 1.3.6.1.4.1.7165.2.5 NAME 'sambaSIDHistory' DESC 'Samba SID history' EQUALITY caseIgnoreMatch SYNTAX 1.3.6.1.4.1.1466.115.121.1.15 )
+olcObjectClasses: ( 1.3.6.1.4.1.7165.3.1 NAME 'sambaSamAccount' DESC 'Auxiliary Samba account' SUP top AUXILIARY MAY ( sambaSID $ sambaNTPassword $ sambaPwdLastSet $ sambaAcctFlags $ sambaSIDHistory ) )

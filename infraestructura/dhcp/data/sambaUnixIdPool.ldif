@@ -1,0 +1,5 @@
+dn: cn=nextid,dc=antominet,dc=lab
+objectClass: sambaUnixIdPool
+cn: nextid
+nextuid: 10001
+nextgid: 10001

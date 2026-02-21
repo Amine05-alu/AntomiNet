@@ -1,0 +1,14 @@
+dn: uid=juan,ou=users,dc=antominet,dc=lab
+objectClass: inetOrgPerson
+objectClass: posixAccount
+objectClass: sambaSamAccount
+cn: Juan Perez
+sn: Perez
+uid: juan
+uidNumber: 10000
+gidNumber: 10000
+homeDirectory: /home/juan
+loginShell: /bin/bash
+userPassword: juan123
+sambaSID: S-1-5-21-4136743383-3329412137-1196965917-1000
+sambaAcctFlags: [U]

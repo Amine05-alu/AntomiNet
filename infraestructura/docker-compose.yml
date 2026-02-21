@@ -3,7 +3,6 @@
 ##############################
 networks:
   antominet_net:
-    external: true
     driver: bridge
     ipam:
       config:
@@ -24,19 +23,148 @@ services:
     networks:
       antominet_net:
         ipv4_address: 172.20.0.2
+    volumes:
+      - ldap_data:/var/lib/ldap
+      - ldap_config:/etc/ldap/slapd.d
+    environment:
+      LDAP_ORGANISATION: "AntomiNet"
+      LDAP_DOMAIN: "antominet.lab"
+      LDAP_ADMIN_PASSWORD: "admin"
 
-  # Aquí irán más servicios (Samba, DNS, Mail, CUPS, Prometheus, Grafana)
-  # Ejemplo:
-  #
-  # samba:
-  #   ...
-  # dns:
-  #   ...
-  # mail:
-  #   ...
-  # cups:
-  #   ...
-  # prometheus:
-  #   ...
-  # grafana:
-  #   ...
+  # ==========================
+  #   SAMBA (integrado con LDAP)
+  # ==========================
+
+  samba:
+    build: ./samba
+    container_name: samba
+    networks:
+      antominet_net:
+        ipv4_address: 172.20.0.3
+    depends_on:
+      - ldap
+    environment:
+      LDAP_ADMIN_PASSWORD: "admin"
+    volumes:
+      - ./samba/smb.conf:/etc/samba/smb.conf:ro
+      - ./samba/shares:/shares
+      - ./samba/smbldap.conf:/etc/smbldap-tools/smbldap.conf
+
+  # ==========================
+  #   DNS INTERNO (Bind9)
+  # ==========================
+
+  dns:
+    image: andyshinn/dnsmasq
+    container_name: dns
+    networks:
+      antominet_net:
+        ipv4_address: 172.20.0.4
+    volumes:
+      - ./dns/dnsmasq.conf:/etc/dnsmasq.conf:ro
+      - ./dns/dnsmasq.hosts:/etc/dnsmasq.hosts:ro
+    ports:
+      - "5353:53/tcp"
+      - "5353:53/udp"
+    restart: unless-stopped
+
+
+  # ==============
+  #   DHCP       
+  # ==============
+
+  dhcp:
+    image: networkboot/dhcpd:latest
+    container_name: dhcp
+    networks:
+      antominet_net:
+        ipv4_address: 172.20.0.5
+    volumes:
+      - ./dhcp/data:/data
+    restart: unless-stopped
+    cap_add:
+      - NET_ADMIN
+
+  # ==========================
+  #   CUPS (Impresión)
+  # ==========================
+  cups:
+    image: olbat/cupsd:latest
+    container_name: cups
+    networks:
+      antominet_net:
+        ipv4_address: 172.20.0.6
+    ports:
+      - "8631:631"   # Puerto estándar de CUPS
+    environment:
+      CUPS_ADMIN_PASSWORD: "Amine.12"
+    volumes:
+      - cups_data:/etc/cups
+      - cups_log:/var/log/cups
+      - cups_spool:/var/spool/cups
+    restart: unless-stopped
+
+
+  cadvisor:
+    image: gcr.io/cadvisor/cadvisor:latest
+    container_name: cadvisor
+    networks:
+      antominet_net:
+        ipv4_address: 172.20.0.7
+    volumes:
+      - /:/rootfs:ro
+      - /var/run:/var/run:ro
+      - /sys:/sys:ro
+      - /var/lib/docker/:/var/lib/docker:ro
+    ports:
+      - "8080:8080"
+    restart: unless-stopped
+
+
+  prometheus:
+    image: prom/prometheus:latest
+    container_name: prometheus
+    networks:
+      antominet_net:
+        ipv4_address: 172.20.0.8
+    volumes:
+      - prometheus_data:/prometheus
+      - ./prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+    ports:
+      - "9090:9090"
+    depends_on:
+      - cadvisor
+    restart: unless-stopped
+
+  grafana:
+    image: grafana/grafana:latest
+    container_name: grafana
+    networks:
+      antominet_net:
+        ipv4_address: 172.20.0.9
+    volumes:
+      - grafana_data:/var/lib/grafana
+    ports:
+      - "3000:3000"
+    environment:
+      - GF_SECURITY_ADMIN_USER=admin
+      - GF_SECURITY_ADMIN_PASSWORD=Admin.123
+    depends_on:
+      - prometheus
+    restart: unless-stopped
+
+
+volumes:
+  ldap_data:
+  ldap_config:
+  samba_data:
+  dns_data:
+  maildata:
+  mailstate:
+  maillogs:
+  cups_data:
+  cups_log:
+  cups_spool:
+  prometheus_data:
+  grafana_data:
+  dns_cache:

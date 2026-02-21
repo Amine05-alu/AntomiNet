@@ -1,0 +1,12 @@
+# AUTO-GENERATED FILE - DO NOT EDIT!! Use ldapmodify.
+# CRC32 cc53e224
+dn: cn=schema
+objectClass: olcSchemaConfig
+cn: schema
+structuralObjectClass: olcSchemaConfig
+entryUUID: 7e04c1e4-8a70-1040-9553-e782e76edfe3
+creatorsName: cn=admin,cn=config
+createTimestamp: 20260120172333Z
+entryCSN: 20260120172333.969320Z#000000#000#000000
+modifiersName: cn=admin,cn=config
+modifyTimestamp: 20260120172333Z
