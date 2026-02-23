@@ -153,6 +153,23 @@ services:
       - prometheus
     restart: unless-stopped
 
+  flask:
+    build:
+      context: ../web          # carpeta donde está tu Dockerfile y app.py
+      dockerfile: Dockerfile   # opcional si se llama exactamente Dockerfile
+    container_name: flask
+    networks:
+      antominet_net:
+        ipv4_address: 172.20.0.20
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+    ports:
+      - "5000:5000"
+    depends_on:
+      - prometheus
+      - samba
+      - ldap
+    restart: unless-stopped
 
 volumes:
   ldap_data:

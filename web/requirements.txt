@@ -1,0 +1,5 @@
+flask
+docker
+flask-cors
+requests
+psutil

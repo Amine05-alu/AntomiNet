@@ -12,38 +12,6 @@ lease 172.20.0.100 {
   binding state free;
   hardware ethernet 72:5a:44:d4:86:09;
 }
-server-duid "\000\001\000\0011'c#\30052\241\243-";
-
-lease 172.20.0.101 {
-  starts 6 2026/02/21 10:52:26;
-  ends 6 2026/02/21 11:02:26;
-  cltt 6 2026/02/21 10:52:26;
-  binding state active;
-  next binding state free;
-  rewind binding state free;
-  hardware ethernet ce:90:75:4b:bc:18;
-  client-hostname "361ebde1fca9";
-}
-lease 172.20.0.102 {
-  starts 6 2026/02/21 10:55:12;
-  ends 6 2026/02/21 11:05:12;
-  cltt 6 2026/02/21 10:55:12;
-  binding state active;
-  next binding state free;
-  rewind binding state free;
-  hardware ethernet a2:2d:64:4f:65:c9;
-  client-hostname "200be6d71cc2";
-}
-lease 172.20.0.102 {
-  starts 6 2026/02/21 10:59:00;
-  ends 6 2026/02/21 11:09:00;
-  cltt 6 2026/02/21 10:59:00;
-  binding state active;
-  next binding state free;
-  rewind binding state free;
-  hardware ethernet a2:2d:64:4f:65:c9;
-  client-hostname "200be6d71cc2";
-}
 lease 172.20.0.101 {
   starts 6 2026/02/21 10:52:26;
   ends 6 2026/02/21 11:02:26;
@@ -60,3 +28,5 @@ lease 172.20.0.102 {
   binding state free;
   hardware ethernet a2:2d:64:4f:65:c9;
 }
+server-duid "\000\001\000\0011'c#\30052\241\243-";
+
